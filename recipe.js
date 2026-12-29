@@ -38,9 +38,11 @@ export class Recipe {
     }
 
     async random() {
+
         const randomCuisine = getRandomItem(cuisines);
         const randomMeal = getRandomItem(mealTypes);
         const includedTags = [randomCuisine, randomMeal];
+
         const params = new URLSearchParams({
             'number': DEFAULT_RECORDS_PER_PAGE,
             'include-tags': includedTags.join(','),
@@ -51,9 +53,11 @@ export class Recipe {
 
     async search(query) {
         const params = new URLSearchParams(query);
+        
         params.set('number', params.get('number') ?? DEFAULT_RECORDS_PER_PAGE);
         params.set('addRecipeInformation', 'true');
         params.set('sort', 'random');
+
         return this.#request('complexSearch', { params });
     }
 
@@ -64,6 +68,7 @@ export class Recipe {
 
     async similar(id) {
         const params = new URLSearchParams({ number: 8 });
+
         return this.#request(`${id}/similar`, { params });
     }
 

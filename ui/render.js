@@ -4,11 +4,11 @@ import { mealTypes, cuisines, intolerances } from '#public_ui/recipe-tags.js';
 import { sortedArray } from '#utils/helper.js';
 import { renderIntoleranceIcon } from '#public_ui/render-intolerance-icon.js';
 
-
 const sortIcons = (a, b) => a.label.toLowerCase().localeCompare(b.label.toLowerCase());
-export const renderCuisines = () =>
-    sortedArray(cuisines)
-        .map(renderCuisine).join('');
+
+export const renderCuisines = () => sortedArray(cuisines)
+                                    .map(renderCuisine)
+                                    .join('');
 export const renderIntolerances = () =>
     intolerances
         .sort(sortIcons)
